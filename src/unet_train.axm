@@ -81,6 +81,8 @@
                   (println (fmt "UNET_EPOCH {} train_loss={} val_loss={} val_acc={} val_dice={} val_iou={}"
                                 (+ epoch 1) train_loss (at ve 0) (at ve 1) (at ve 2) (at ve 3)))))))
           (let ((te (unet_eval_dataset params te_imgs te_masks nte)))
+            (unet_save_predictions params te_imgs nte base_dir)
+            (println (fmt "UNET_PRED saved={} to {}/pred_*.png" nte base_dir))
             (let ((metrics (Vec F64) (vec)))
               (push! metrics (at last_train_loss))
               (push! metrics (at te 0))
@@ -95,3 +97,17 @@
                             (at metrics 0) (at metrics 1) (at metrics 2) (at metrics 3) (at metrics 4)
                             ntr nva nte (unet_param_count params)))
               metrics)))))))
+
+(defn unet_save_predictions (params (Vec (Vec F64))) (images (Vec F64)) (n Int) (base_dir Str) -> Int
+  (for (i (range 0 n))
+    (let ((x (unet_sample_slice images i)))
+      (let ((cache (unet_forward params x 1)))
+        (let ((logits (at cache 17)))
+          (let ((img (img_new 32 32)))
+            (for (y (range 0 32))
+              (for (xx (range 0 32))
+                (if (>= (unet_sigmoid (at logits (+ (* y 32) xx))) 0.5)
+                    (img_set_pixel img xx y 255 255 255)
+                    (img_set_pixel img xx y 0 0 0))))
+            (img_save_png (fmt "{}/pred_{}.png" base_dir i) img))))))
+  n)
