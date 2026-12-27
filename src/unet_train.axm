@@ -94,4 +94,4 @@
               (println (fmt "UNET_METRICS train_loss={} test_loss={} test_acc={} test_dice={} test_iou={} train_n={} val_n={} test_n={} params={}"
                             (at metrics 0) (at metrics 1) (at metrics 2) (at metrics 3) (at metrics 4)
                             ntr nva nte (unet_param_count params)))
-              metrics))))))
+              metrics)))))))
