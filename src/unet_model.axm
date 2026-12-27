@@ -169,7 +169,7 @@
                                                 (let ((denc1_pre (unet_relu_bwd enc1_pre denc1)))
                                                   (let ((g1 (unet_conv2d_bwd x n 32 32 1 w1 denc1_pre 3 3 c 1)))
                                                     (unet_add_inplace! (at grads 0) (at g1 1))
-                                                    (unet_add_inplace! (at grads 1) (at g1 2)))))))))))))))))))))))))))
+                                                    (unet_add_inplace! (at grads 1) (at g1 2))))))))))))))))))))))))))))
 
 (defn unet_adam_step (params (Vec (Vec F64))) (grads (Vec (Vec F64)))
                      (m (Vec (Vec F64))) (v (Vec (Vec F64)))
