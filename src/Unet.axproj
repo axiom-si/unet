@@ -1,0 +1,18 @@
+{
+  "$schema": "https://axiom-lang.local/schema/axproj-1.0.json",
+  "name": "Unet",
+  "version": "1.0.0",
+  "description": "AXIOM U-Net segmentation project: encoder-decoder convolutional network with skip connections, trained and evaluated on 32x32 images derived from unet/data using Axiom.BCL.Image and flat F64 neural-network operators.",
+  "author": "AXIOM",
+  "outputType": "executable",
+  "outputName": "Unet",
+  "outputDirectory": "bin",
+  "targetTriple": "x86_64-pc-windows-msvc",
+  "sources": {
+    "include": [ "**/*.axm" ],
+    "exclude": [ "bin/**", "obj/**" ]
+  },
+  "references": [
+    "../../bcl/src/Image/Image.axproj"
+  ]
+}

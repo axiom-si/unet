@@ -1,0 +1,55 @@
+; AXIOM U-Net project: dataset manifest loading using the Axiom.BCL.Image PNG codec.
+;
+; A manifest line has the form:  image_file.png|mask_file.png
+; Both PNGs must be 32x32. Images are converted to grayscale intensity in [0,1]
+; (flat N*1024); masks are binarized to {0.0, 1.0} (flat N*1024).
+
+(use coll [vec len push! slice range])
+(use str [str fmt split])
+(use io [read_file file_exists?])
+
+(defn unet_trim_cr (s Str) -> Str
+  (let ((cs (chars s)))
+    (if (and (> (len cs) 0) (= (ord (at cs (- (len cs) 1))) 13))
+        (slice s 0 (- (len s) 1))
+        s)))
+
+(defn unet_load_manifest (base_dir Str) (manifest_path Str) -> (Tuple (Vec F64) (Vec F64) Int)
+  (when (not (file_exists? manifest_path))
+    (panic (fmt "unet: manifest not found: {}" manifest_path)))
+  (let ((text (read_file manifest_path))
+        (lines (split text "\n"))
+        (imgs (Vec F64) (vec))
+        (masks (Vec F64) (vec)))
+    (let ((count (loop ((i 0) (c 0))
+                    (if (= i (len lines))
+                        c
+                        (let ((line (unet_trim_cr (at lines i))))
+                          (if (= (len line) 0)
+                              (recur (+ i 1) c)
+                              (let ((parts (split line "|")))
+                                (when (not (= (len parts) 2))
+                                  (panic (fmt "unet: invalid manifest line '{}'" line)))
+                                (let ((img_path (fmt "{}/{}" base_dir (at parts 0)))
+                                      (mask_path (fmt "{}/{}" base_dir (at parts 1))))
+                                  (let ((img (img_load_png img_path))
+                                        (mask (img_load_png mask_path)))
+                                    (when (or (not (= (img_width img) 32))
+                                              (not (= (img_height img) 32))
+                                              (not (= (img_width mask) 32))
+                                              (not (= (img_height mask) 32)))
+                                      (panic (fmt "unet: dataset images must be 32x32 ({})" img_path)))
+                                    (let ((ip (at img 2))
+                                          (mp (at mask 2)))
+                                      (for (k (range 0 1024))
+                                        (let ((base (* k 3)))
+                                          (let ((r (at ip base))
+                                                (g (at ip (+ base 1)))
+                                                (b (at ip (+ base 2))))
+                                            (push! imgs (/ (toF64 (+ (+ r g) b)) 765.0)))
+                                          (push! masks (if (> (at mp base) 127) 1.0 0.0)))))
+                                    (recur (+ i 1) (+ c 1)))))))))))
+      (tuple imgs masks count))))
+
+(defn unet_sample_slice (flat (Vec F64)) (index Int) -> (Vec F64)
+  (slice flat (* index 1024) (* (+ index 1) 1024)))

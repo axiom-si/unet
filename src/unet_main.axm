@@ -1,0 +1,39 @@
+; AXIOM U-Net training/test executable entry point.
+;
+; Usage:
+;   Unet.exe [data_dir] [epochs] [learning_rate]
+; Defaults: data_dir resolved to unet/src/data32 (or data32 / src/data32),
+; epochs = 10, learning_rate = 0.01. Exits 0 when test Dice >= 0.45.
+
+(use coll [vec len push! range])
+(use str [str fmt parse_int parse_f64])
+(use io [file_exists?])
+
+(defn unet_resolve_dir (args (Vec Str)) -> Str
+  (if (and (> (len args) 0) (file_exists? (fmt "{}/train.txt" (at args 0))))
+      (at args 0)
+      (if (file_exists? "unet/src/data32/train.txt")
+          "unet/src/data32"
+          (if (file_exists? "src/data32/train.txt")
+              "src/data32"
+              "data32"))))
+
+(defn main -> Int
+  (let ((args (command_line_args)))
+    (let ((base_dir (unet_resolve_dir args))
+          (epochs (if (> (len args) 1)
+                      (match (parse_int (at args 1))
+                        ((Some v) v)
+                        (None 10))
+                      10))
+          (lr (if (> (len args) 2)
+                  (match (parse_f64 (at args 2))
+                    ((Some v) v)
+                    (None 0.01))
+                  0.01)))
+      (println (fmt "AXIOM U-Net training/test: data_dir={} epochs={} lr={}" base_dir epochs lr))
+      (let ((metrics (unet_train_and_test base_dir epochs lr 42)))
+        (let ((dice (at metrics 3)))
+          (if (>= dice 0.45)
+              (let () (println "UNET_RESULT PASS") 0)
+              (let () (println "UNET_RESULT FAIL (test Dice below 0.45)") 1)))))))
