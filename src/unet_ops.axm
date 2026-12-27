@@ -222,8 +222,8 @@
                   (at dz (+ (* (+ (* (+ (* ni h) y) w) xx) ct) ch))))
           (for (ch (range 0 c2))
             (set! (at db (+ (* (+ (* (+ (* ni h) y) w) xx) c2) ch))
-                  (at dz (+ (* (+ (* (+ (* ni h) y) w) xx) ct) (+ c1 ch)))))))))
-    (tuple da db))
+                  (at dz (+ (* (+ (* (+ (* ni h) y) w) xx) ct) (+ c1 ch))))))))
+    (tuple da db)))
 
 ; ---------------------------------------------------------------------
 ; Elementwise helpers and BCE loss
