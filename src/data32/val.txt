@@ -1,0 +1,4 @@
+val_00_img.png|val_00_mask.png
+val_01_img.png|val_01_mask.png
+val_02_img.png|val_02_mask.png
+val_03_img.png|val_03_mask.png

@@ -1,0 +1,4 @@
+test_00_img.png|test_00_mask.png
+test_01_img.png|test_01_mask.png
+test_02_img.png|test_02_mask.png
+test_03_img.png|test_03_mask.png

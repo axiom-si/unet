@@ -1,0 +1,16 @@
+train_00_img.png|train_00_mask.png
+train_01_img.png|train_01_mask.png
+train_02_img.png|train_02_mask.png
+train_03_img.png|train_03_mask.png
+train_04_img.png|train_04_mask.png
+train_05_img.png|train_05_mask.png
+train_06_img.png|train_06_mask.png
+train_07_img.png|train_07_mask.png
+train_08_img.png|train_08_mask.png
+train_09_img.png|train_09_mask.png
+train_10_img.png|train_10_mask.png
+train_11_img.png|train_11_mask.png
+train_12_img.png|train_12_mask.png
+train_13_img.png|train_13_mask.png
+train_14_img.png|train_14_mask.png
+train_15_img.png|train_15_mask.png
