@@ -74,7 +74,7 @@
                                               (unet_backward_acc params cache (at lg 1) 1 grads)
                                               (set! (at step) (+ (at step) 1))
                                               (unet_adam_step params grads m v lr (at step))
-                                              (recur (+ i 1) (+ acc (at lg 0)))))))))))))
+                                              (recur (+ i 1) (+ acc (at lg 0))))))))))))
               (let ((train_loss (/ epoch_loss (toF64 ntr))))
                 (set! (at last_train_loss) train_loss)
                 (let ((ve (unet_eval_dataset params va_imgs va_masks nva)))

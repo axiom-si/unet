@@ -100,7 +100,7 @@
                               (let ((xi (+ xb ic))
                                     (wi (+ wb0 (* ic co))))
                                 (set! (at dx xi) (+ (at dx xi) (* z (at weight wi))))
-                                (set! (at dw wi) (+ (at dw wi) (* (at x xi) z))))))))))))))))
+                                (set! (at dw wi) (+ (at dw wi) (* (at x xi) z)))))))))))))))))
     (tuple dx dw db)))
 
 ; ---------------------------------------------------------------------
