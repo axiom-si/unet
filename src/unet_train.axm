@@ -39,9 +39,9 @@
 
 (defn unet_train_and_test (base_dir Str) (epochs Int) (lr F64) (seed Int) -> (Vec F64)
   (when (< epochs 1)
-    (panic "unet: epochs must be >= 1"))
+    (trap E2017 "unet: epochs must be >= 1"))
   (when (<= lr 0.0)
-    (panic "unet: learning rate must be positive"))
+    (trap E2017 "unet: learning rate must be positive"))
   (let ((train (unet_load_manifest base_dir (fmt "{}/train.txt" base_dir)))
         (val (unet_load_manifest base_dir (fmt "{}/val.txt" base_dir)))
         (test (unet_load_manifest base_dir (fmt "{}/test.txt" base_dir))))
